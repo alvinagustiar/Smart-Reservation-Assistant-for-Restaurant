@@ -1,0 +1,93 @@
+/* ─── Global & Main Chat Layout ───────────────────────────────────────────── */
+
+/* Main App background and typography */
+.stApp {
+    background-color: #FFFBF8; /* Soft warm beige */
+    font-family: 'Inter', 'Outfit', sans-serif;
+}
+
+/* Rounded Pill-Shaped Chat Input Field */
+div[data-testid="stChatInput"] {
+    border-radius: 24px !important;
+    border: 1px solid #FFE3D1 !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.06) !important;
+    padding: 5px !important;
+}
+
+/* Sidebar Styling overrides */
+section[data-testid="stSidebar"] {
+    background-color: #FDF9F6 !important;
+    border-right: 1px solid #FFEBE0 !important;
+}
+
+/* Chat bubble avatar icons */
+div[data-testid="chatAvatarIcon-user"] {
+    background-color: #FF6B35 !important;
+}
+div[data-testid="chatAvatarIcon-assistant"] {
+    background-color: #FFECE2 !important;
+    color: #FF6B35 !important;
+}
+
+/* Custom buttons */
+button[kind="secondary"] {
+    border-radius: 8px !important;
+    border: 1px solid #FFE3D1 !important;
+    background-color: #FFFFFF !important;
+    color: #555555 !important;
+}
+button[kind="secondary"]:hover {
+    border-color: #FF6B35 !important;
+    color: #FF6B35 !important;
+    background-color: #FFFDFB !important;
+}
+
+
+/* ─── Login Screen Styling ─────────────────────────────────────────────────── */
+
+.login-card {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #FFEBE3;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.08);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.login-header {
+    color: #FF6B35;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.login-subheader {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+div[data-baseweb="input"] {
+    border-radius: 8px !important;
+}
+
+button[kind="primary"] {
+    background-color: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    border-radius: 8px !important;
+    font-weight: bold !important;
+    height: 45px;
+}
+
+button[kind="primary"]:hover {
+    background-color: #e55a2b !important;
+    border-color: #e55a2b !important;
+}

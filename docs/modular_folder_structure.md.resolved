@@ -1,0 +1,101 @@
+# Analisis & Struktur Folder Modular — SARA Streamlit Frontend
+
+Untuk memastikan proyek Capstone "SARA" berjalan dengan rapi, modular, mudah dirawat (*maintainable*), dan sepenuhnya sesuai dengan target `plan.md`, berikut adalah analisis struktur folder saat ini beserta usulan optimasi modularitasnya.
+
+---
+
+## 📂 Peta Struktur Folder Saat Ini
+
+Saat ini, di dalam folder utama Streamlit frontend (`Smart Reservation Assistant for Restaurant`), strukturnya adalah sebagai berikut:
+
+```
+Smart Reservation Assistant for Restaurant/
+├── app.py                  # Halaman Utama (Public Chatbot SARA)
+├── requirements.txt        # Dependensi Python Frontend
+├── plan.md                 # Rencana pengerjaan (Project Plan)
+│
+├── components/             # Reusable UI widgets
+│   ├── __init__.py
+│   └── chat.py             # Kartu reservasi visual
+│
+├── pages/                  # Halaman Admin multipage
+│   ├── 1_Dashboard.py      # KPI & Plotly charts
+│   ├── 2_Reservasi.py      # Manajemen data reservasi
+│   └── 3_Meja.py           # CRUD pengaturan meja
+│
+├── utils/                  # Logika fungsional & integrasi API
+│   ├── __init__.py
+│   ├── api.py              # Konektor HTTP requests ke FastAPI Backend
+│   └── auth.py             # Logika & UI Autentikasi Admin
+│
+├── docs/                   # Dokumentasi pengujian & status
+│   └── ui_walkthrough.md
+│
+└── venv/                   # Virtual Environment Python
+```
+
+*Struktur ini sudah sangat baik karena memisahkan antara **UI (pages/components)**, **Logika API (utils)**, dan **Dokumentasi (docs)**.*
+
+---
+
+## ⚡ Usulan Peningkatan Modularitas (Premium & State-of-the-Art)
+
+Agar kode program lebih bersih (*clean code*) dan tidak mengotori file Python dengan baris-baris tag CSS/HTML yang panjang, kita bisa menambahkan beberapa folder modular baru:
+
+### 1. Folder `styles/` (Pemisahan Desain Tampilan)
+Saat ini CSS disisipkan secara *inline* di dalam file `.py` menggunakan variabel string HTML. Kita bisa memindahkannya ke dalam file CSS eksternal:
+*   `styles/main.css` — Berisi tema warna dasar krem hangat, styling input chat, sidebar, dan font.
+*   `styles/admin.css` — Berisi styling kartu status meja (Indoor, Outdoor, VIP) dan tabel admin.
+
+### 2. Folder `config/` (Konfigurasi Aplikasi)
+*   `config/settings.py` — Menyimpan konstanta seperti `BASE_URL` API, nama restoran, kapasitas maksimal, opsi durasi, dan pengaturan tema warna agar tidak di-hardcode di file fungsional.
+
+### 3. Folder `assets/` (Static Files)
+*   `assets/images/` — Menyimpan file gambar nyata seperti Logo Restoran Rasa Nusantara, avatar SARA, dan ikon daripada menggunakan URL gambar *placeholder* internet.
+
+---
+
+## 🚀 Peta Target Folder Modular Baru
+
+Jika diimplementasikan, struktur folder modular premium akan terlihat seperti ini:
+
+```
+Smart Reservation Assistant for Restaurant/
+├── app.py                  # Entrypoint Chat SARA
+├── requirements.txt
+│
+├── assets/                 # Folder File Statis (BARU)
+│   └── logo.png            # Logo resmi Rasa Nusantara
+│
+├── config/                 # Folder Konfigurasi (BARU)
+│   ├── __init__.py
+│   └── settings.py         # Konstanta API & Restoran
+│
+├── styles/                 # Folder File CSS Eksternal (BARU)
+│   ├── main.css            # Style global chat & sidebar
+│   └── admin.css           # Style grid meja & tabel admin
+│
+├── components/             # Folder Komponen UI
+│   ├── __init__.py
+│   └── chat.py
+│
+├── pages/                  # Folder Halaman Multipage Admin
+│   ├── 1_Dashboard.py
+│   ├── 2_Reservasi.py
+│   └── 3_Meja.py
+│
+├── utils/                  # Folder Utility Helper
+│   ├── __init__.py
+│   ├── api.py
+│   └── auth.py
+│
+└── docs/                   # Folder Dokumentasi
+    └── ui_walkthrough.md
+```
+
+---
+
+> [!TIP]
+> **Mengapa ini lebih baik?**
+> 1. **Fokus Kode:** File di folder `pages` hanya akan berisi logika layout Streamlit, bukan kode CSS dekoratif.
+> 2. **Kemudahan Kustomisasi:** Jika ingin mengubah warna tema (misal dari jingga ke hijau), kita cukup mengubah satu baris warna di file `styles/main.css` saja.
