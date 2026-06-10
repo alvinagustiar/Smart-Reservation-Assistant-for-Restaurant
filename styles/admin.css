@@ -28,39 +28,32 @@
 /* ========================================================================= */
 /* Table Layout Grid Cards                                                   */
 /* ========================================================================= */
-.table-card-indoor {
-    border: 1px solid #cce5ff;
-    background-color: #f8fafd;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 12px;
+.table-card-indoor, .table-card-outdoor, .table-card-vip {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 16px;
     text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 1px solid #f0f0f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.table-card-outdoor {
-    border: 1px solid #d4edda;
-    background-color: #f8fdf9;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+.table-card-indoor:hover, .table-card-outdoor:hover, .table-card-vip:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-color: #e0e0e0;
 }
 
-.table-card-vip {
-    border: 1px solid #e8dbfc;
-    background-color: #faf8fe;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
+/* Subtle colored accent borders for areas */
+.table-card-indoor { border-top: 4px solid #4a90e2; }
+.table-card-outdoor { border-top: 4px solid #50e3c2; }
+.table-card-vip { border-top: 4px solid #9013fe; }
 
 .table-number {
-    font-size: 20px;
-    font-weight: bold;
-    color: #2b2b2b;
-    margin-bottom: 5px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
 }

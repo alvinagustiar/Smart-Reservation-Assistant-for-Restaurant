@@ -7,14 +7,14 @@ from utils.auth import check_admin_login
 
 st.set_page_config(
     page_title="Dashboard — SARA Admin",
-    page_icon="📊",
+    page_icon=":material/bar_chart:",
     layout="wide",
 )
 
 # Enforce Admin Authentication
 check_admin_login()
 
-st.title("📊 Dashboard Analitik")
+st.title(":material/bar_chart: Dashboard Analitik")
 st.caption("Ringkasan performa reservasi Rasa Nusantara")
 
 
@@ -50,7 +50,7 @@ r1, r2, r3 = st.columns(3)
 r1.metric("Total Pendapatan", f"Rp {stats['total_revenue']:,.0f}")
 r2.metric(
     "Rating Rata-rata",
-    f"{stats['avg_rating']:.1f} ⭐" if stats.get("avg_rating") else "—",
+    f"{stats['avg_rating']:.1f} ★" if stats.get("avg_rating") else "—",
 )
 r3.metric(
     "Meja Tersedia",

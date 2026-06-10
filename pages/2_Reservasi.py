@@ -17,7 +17,7 @@ from utils.style_loader import load_css
 
 st.set_page_config(
     page_title="Kelola Reservasi — SARA Admin",
-    page_icon="📅",
+    page_icon=":material/calendar_month:",
     layout="wide",
 )
 
@@ -29,7 +29,7 @@ check_admin_login()
 load_css("main.css")
 load_css("admin.css")
 
-st.title("📅 Kelola Reservasi")
+st.title(":material/calendar_month: Kelola Reservasi")
 st.caption("Lihat, saring, perbarui, dan buat reservasi meja secara manual")
 
 # ─── Load Data Helper ─────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@ def refresh_data():
 
 # ─── Sidebar: Reservasi Baru ──────────────────────────────────────────────────
 with st.sidebar:
-    st.header("➕ Reservasi Manual")
+    st.header(":material/add_circle: Reservasi Manual")
     st.write("Buat reservasi langsung ke sistem")
     
     with st.form("manual_booking_form"):
@@ -105,8 +105,8 @@ with st.sidebar:
 st.subheader("Filter & Pencarian")
 c_search, c_date, c_status = st.columns([2, 1, 1])
 
-search_query = c_search.text_input("🔍 Cari Nama / No Telepon", placeholder="Masukkan nama atau nomor telepon...")
-filter_date_option = c_date.selectbox("📅 Filter Tanggal", ["Semua Tanggal", "Hari Ini", "Pilih Tanggal", "Rentang Tanggal"])
+search_query = c_search.text_input(":material/search: Cari Nama / No Telepon", placeholder="Masukkan nama atau nomor telepon...")
+filter_date_option = c_date.selectbox(":material/date_range: Filter Tanggal", ["Semua Tanggal", "Hari Ini", "Pilih Tanggal", "Rentang Tanggal"])
 
 filter_date_str = None
 start_date, end_date = None, None
@@ -131,7 +131,7 @@ elif filter_date_option == "Rentang Tanggal":
         end_date = date_range
 
 status_options = ["Semua Status", "pending", "confirmed", "cancelled", "completed", "no_show"]
-status_filter = c_status.selectbox("📌 Status", options=status_options)
+status_filter = c_status.selectbox(":material/filter_alt: Status", options=status_options)
 filter_status_str = status_filter if status_filter != "Semua Status" else None
 
 # Fetch data based on filters
@@ -167,11 +167,11 @@ no_show_count = sum(1 for r in reservations if r["status"] == "no_show")
 
 s1, s2, s3, s4, s5, s6 = st.columns(6)
 s1.metric("Hasil Filter", total_filtered)
-s2.metric("Pending ⏳", pending_count)
-s3.metric("Terkonfirmasi ✅", confirmed_count)
-s4.metric("Selesai 🍽️", completed_count)
-s5.metric("Dibatalkan ❌", cancelled_count)
-s6.metric("No-Show 🚫", no_show_count)
+s2.metric("Pending", pending_count)
+s3.metric("Terkonfirmasi", confirmed_count)
+s4.metric("Selesai", completed_count)
+s5.metric("Dibatalkan", cancelled_count)
+s6.metric("No-Show", no_show_count)
 
 st.markdown("---")
 
@@ -204,7 +204,7 @@ if total_filtered > 0:
     
     csv = df_export.to_csv(index=False).encode('utf-8')
     st.download_button(
-        label="📥 Ekspor Filtered ke CSV",
+        label=":material/download: Ekspor Filtered ke CSV",
         data=csv,
         file_name=f"reservasi_filtered_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
         mime='text/csv',
@@ -220,23 +220,23 @@ else:
     for r in reservations:
         status_raw = r["status"]
         status_emoji = {
-            "pending": "⏳",
-            "confirmed": "✅",
-            "completed": "🍽️",
-            "cancelled": "❌",
-            "no_show": "🚫"
-        }.get(status_raw, "❓")
+            "pending": ":material/pending:",
+            "confirmed": ":material/check_circle:",
+            "completed": ":material/restaurant:",
+            "cancelled": ":material/cancel:",
+            "no_show": ":material/person_off:"
+        }.get(status_raw, ":material/help:")
         
         table_num = r.get("table", {}).get("table_number", "Belum Ditentukan") if r.get("table") else "Belum Ditentukan"
         
-        header_text = f"#{r['id']} | 👤 {r['customer_name']} ({r['party_size']} Orang) — 📅 {r['reservation_date']} {r['reservation_time']} | Meja: {table_num} | Status: {status_emoji} {status_raw.upper()}"
+        header_text = f"#{r['id']} | :material/person: {r['customer_name']} ({r['party_size']} Orang) — :material/event: {r['reservation_date']} {r['reservation_time']} | Meja: {table_num} | Status: {status_emoji} {status_raw.upper()}"
         
         with st.expander(header_text):
             # Left & Right details columns
             col_det1, col_det2, col_act = st.columns([2, 2, 2])
             
             with col_det1:
-                st.markdown("##### 📝 Kontak & Detail")
+                st.markdown("##### :material/contact_page: Kontak & Detail")
                 st.write(f"**Telepon:** {r['customer_phone']}")
                 st.write(f"**Email:** {r.get('customer_email') or '-'}")
                 st.write(f"**Acara:** {r.get('occasion', 'regular').capitalize()}")
@@ -245,7 +245,7 @@ else:
                 st.caption(r.get('special_requests') or "*Tidak ada*")
                 
             with col_det2:
-                st.markdown("##### 💳 Pembayaran & Rating")
+                st.markdown("##### :material/payments: Pembayaran & Rating")
                 st.write(f"**Total Tagihan:** Rp {(r.get('total_amount') or 0.0):,.0f}")
                 st.write(f"**Metode Pembayaran:** {r.get('payment_method', '-')}")
                 rating_val = r.get('rating')
@@ -254,7 +254,7 @@ else:
                 st.caption(r.get('notes') or "*Tidak ada*")
             
             with col_act:
-                st.markdown("##### ⚙️ Aksi Cepat")
+                st.markdown("##### :material/bolt: Aksi Cepat")
                 
                 # Update status selectbox
                 statuses = ["pending", "confirmed", "completed", "cancelled", "no_show"]
@@ -277,7 +277,7 @@ else:
                 
                 # Expandable Form for full edit
                 edit_key = f"edit_form_toggle_{r['id']}"
-                if st.button("✏️ Edit Detail Lengkap", key=f"btn_edit_{r['id']}", use_container_width=True):
+                if st.button(":material/edit: Edit Detail Lengkap", key=f"btn_edit_{r['id']}", use_container_width=True):
                     st.session_state[edit_key] = not st.session_state.get(edit_key, False)
                     
                 if st.session_state.get(edit_key, False):
@@ -349,7 +349,7 @@ else:
                 # Delete button with double-confirmation checkbox
                 st.markdown("<br>", unsafe_allow_html=True)
                 confirm_del = st.checkbox("Konfirmasi Hapus", key=f"del_confirm_{r['id']}")
-                if st.button("🗑️ Hapus Reservasi", key=f"btn_del_{r['id']}", use_container_width=True, type="secondary"):
+                if st.button(":material/delete: Hapus Reservasi", key=f"btn_del_{r['id']}", use_container_width=True, type="secondary"):
                     if confirm_del:
                         try:
                             delete_reservation(r['id'])

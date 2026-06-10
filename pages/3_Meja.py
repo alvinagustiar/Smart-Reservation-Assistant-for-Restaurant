@@ -10,7 +10,7 @@ from utils.style_loader import load_css
 
 st.set_page_config(
     page_title="Kelola Meja — SARA Admin",
-    page_icon="🍽️",
+    page_icon=":material/restaurant:",
     layout="wide",
 )
 
@@ -21,7 +21,7 @@ check_admin_login()
 load_css("main.css")
 load_css("admin.css")
 
-st.title("🍽️ Kelola Meja")
+st.title(":material/restaurant: Kelola Meja")
 st.caption("Manajemen kapasitas, area, dan status operasional meja restoran Rasa Nusantara")
 
 # ─── Refresh Helper ───────────────────────────────────────────────────────────
@@ -42,7 +42,7 @@ if "edit_table_data" not in st.session_state:
 
 with st.sidebar:
     if st.session_state.edit_table_data:
-        st.header("✏️ Edit Meja")
+        st.header(":material/edit: Edit Meja")
         curr_table = st.session_state.edit_table_data
         st.write(f"Mengubah informasi Meja **{curr_table['table_number']}**")
         
@@ -82,7 +82,7 @@ with st.sidebar:
                 st.session_state.edit_table_data = None
                 st.rerun()
     else:
-        st.header("➕ Tambah Meja Baru")
+        st.header(":material/add_box: Tambah Meja Baru")
         st.write("Daftarkan meja baru ke dalam sistem")
         
         with st.form("form_add_table"):
@@ -132,15 +132,15 @@ res_c = sum(1 for t in tables if t["status"] == "reserved")
 occ_c = sum(1 for t in tables if t["status"] == "occupied")
 maint_c = sum(1 for t in tables if t["status"] == "maintenance")
 
-m1.metric("Tersedia 🟢", avail_c)
-m2.metric("Direservasi 🟡", res_c)
-m3.metric("Terisi 🔴", occ_c)
-m4.metric("Perawatan ⚪", maint_c)
+m1.metric("Tersedia", avail_c)
+m2.metric("Direservasi", res_c)
+m3.metric("Terisi", occ_c)
+m4.metric("Perawatan", maint_c)
 
 st.markdown("---")
 
 # ─── Table Grid Layout by Location ────────────────────────────────────────────
-locations = {"indoor": "Indoor 🏠", "outdoor": "Outdoor 🌿", "vip": "VIP Room 💎"}
+locations = {"indoor": ":material/home: Indoor", "outdoor": ":material/deck: Outdoor", "vip": ":material/diamond: VIP Room"}
 
 # Filter by Location
 filter_loc = st.selectbox("Cari Area Spesifik", options=["Semua Area", "Indoor", "Outdoor", "VIP"])
@@ -203,13 +203,13 @@ for loc_key, loc_title in locations.items():
                 c_edit, c_del = st.columns(2)
                 
                 # Edit button triggers Edit Mode in sidebar
-                if c_edit.button("✏️ Edit", key=f"edit_btn_{table['id']}", use_container_width=True):
+                if c_edit.button(":material/edit: Edit", key=f"edit_btn_{table['id']}", use_container_width=True):
                     st.session_state.edit_table_data = table
                     st.rerun()
                 
                 # Delete table
                 # We use a button to prompt deletion
-                confirm_del_table = c_del.popover("🗑️ Hapus", use_container_width=True)
+                confirm_del_table = c_del.popover(":material/delete: Hapus", use_container_width=True)
                 confirm_del_table.write("Apakah Anda yakin ingin menghapus meja ini?")
                 if confirm_del_table.button("Ya, Hapus!", key=f"del_confirm_btn_{table['id']}", use_container_width=True, type="primary"):
                     try:
