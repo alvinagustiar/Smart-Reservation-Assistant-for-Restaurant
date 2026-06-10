@@ -12,13 +12,13 @@ def show_reservation_card(data: dict):
     
     status = data.get("status", "pending").upper()
     
-    status_emoji = {
-        "PENDING": "⏳",
-        "CONFIRMED": "✅",
-        "CANCELLED": "❌",
-        "COMPLETED": "🍽️",
-        "NO_SHOW": "🚫"
-    }.get(status, "❓")
+    status_icon = {
+        "PENDING": "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle; color:#FFA500;'>hourglass_empty</span>",
+        "CONFIRMED": "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle; color:#28A745;'>check_circle</span>",
+        "CANCELLED": "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle; color:#DC3545;'>cancel</span>",
+        "COMPLETED": "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle; color:#007BFF;'>done_all</span>",
+        "NO_SHOW": "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle; color:#6C757D;'>block</span>"
+    }.get(status, "<span class='material-symbols-outlined' style='font-size:16px; vertical-align:middle;'>help</span>")
     
     st.markdown(
         f"""
@@ -31,8 +31,8 @@ def show_reservation_card(data: dict):
             margin-bottom: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         ">
-            <h5 style="color: #FF6B35; margin-top:0; margin-bottom:12px; font-weight:bold; font-size:16px;">
-                🎟️ Ringkasan Reservasi Rasa Nusantara
+            <h5 style="color: #FF6B35; margin-top:0; margin-bottom:12px; font-weight:bold; font-size:16px; display:flex; align-items:center; gap:6px;">
+                <span class="material-symbols-outlined" style="font-size: 20px;">confirmation_number</span> Ringkasan Reservasi Rasa Nusantara
             </h5>
             <table style="width:100%; border-collapse:collapse; font-size:14px; line-height:1.6;">
                 <tr>
@@ -45,20 +45,26 @@ def show_reservation_card(data: dict):
                 </tr>
                 <tr>
                     <td style="padding: 4px 0; color: #666; font-weight:500;">Tanggal</td>
-                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color:#2b2b2b;">📅 {res_date}</td>
+                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color:#2b2b2b;">
+                        <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle; margin-right:4px;">calendar_today</span>{res_date}
+                    </td>
                 </tr>
                 <tr>
                     <td style="padding: 4px 0; color: #666; font-weight:500;">Waktu</td>
-                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color:#2b2b2b;">⏰ {res_time} WIB</td>
+                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color:#2b2b2b;">
+                        <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle; margin-right:4px;">schedule</span>{res_time} WIB
+                    </td>
                 </tr>
                 <tr>
                     <td style="padding: 4px 0; color: #666; font-weight:500;">Nomor Meja</td>
-                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color: #FF6B35;">📌 Meja {table_num}</td>
+                    <td style="padding: 4px 0; font-weight: bold; text-align:right; color: #FF6B35;">
+                        <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle; margin-right:4px;">table_restaurant</span>Meja {table_num}
+                    </td>
                 </tr>
                 <tr>
                     <td style="padding: 4px 0; color: #666; font-weight:500;">Status Reservasi</td>
                     <td style="padding: 4px 0; font-weight: bold; text-align:right; color:#2b2b2b;">
-                        {status_emoji} {status}
+                        {status_icon} {status}
                     </td>
                 </tr>
             </table>

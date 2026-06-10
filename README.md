@@ -49,7 +49,25 @@ Smart Reservation Assistant for Restaurant/
 
 ---
 
-## ✨ Fitur Utama
+## 📸 Tangkapan Layar (Screenshots)
+
+Berikut adalah antarmuka utama dari SARA yang berdesain premium dan intuitif:
+
+### 1. Halaman Chat Publik
+![Halaman Chat SARA](screenshoot/chat_page.png)
+
+### 2. Dashboard Analitik Admin
+![Dashboard SARA](screenshoot/dashboard_page.png)
+
+### 3. Kelola Reservasi
+![Kelola Reservasi SARA](screenshoot/reservasi_page.png)
+
+### 4. Manajemen Tata Letak Meja
+![Kelola Meja SARA](screenshoot/meja_page.png)
+
+---
+
+## 🚀 Fitur Utama
 
 ### 1. Chatbot Asisten Publik
 *   **Warm Design System:** Desain premium bertema oranye-terracotta (`#FF6B35`) dan krem lembut (`#FFFBF8`).

@@ -1,4 +1,6 @@
-/* ─── Status Text Colors (Reservations) ───────────────────────────────────── */
+/* ========================================================================= */
+/* Status Text Colors (Reservations)                                         */
+/* ========================================================================= */
 .status-pending { color: #FFA500; font-weight: bold; }
 .status-confirmed { color: #28A745; font-weight: bold; }
 .status-cancelled { color: #DC3545; font-weight: bold; }
@@ -14,14 +16,18 @@
 }
 
 
-/* ─── Status Badge Backgrounds (Tables) ────────────────────────────────────── */
+/* ========================================================================= */
+/* Status Badge Backgrounds (Tables)                                         */
+/* ========================================================================= */
 .status-available { background-color: #d4edda; color: #155724; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
 .status-reserved { background-color: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
 .status-occupied { background-color: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
 .status-maintenance { background-color: #e2e3e5; color: #383d41; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
 
 
-/* ─── Table Layout Grid Cards ─────────────────────────────────────────────── */
+/* ========================================================================= */
+/* Table Layout Grid Cards                                                   */
+/* ========================================================================= */
 .table-card-indoor {
     border: 1px solid #cce5ff;
     background-color: #f8fafd;
